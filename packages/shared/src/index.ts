@@ -480,7 +480,7 @@ export const DomainEventV1Schema = z.object({
     role: UserRoleSchema
   }),
   correlationId: z.string().trim().min(1).max(160),
-  payload: z.record(z.unknown())
+  payload: z.record(z.string(), z.unknown())
 }).strict();
 
 export type DomainEventType = z.infer<typeof DomainEventTypeSchema>;
