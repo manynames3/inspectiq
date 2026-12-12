@@ -25,6 +25,9 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# Vite resolves workspace exports before the concurrent API startup can build them.
+npm run build -w @inspectiq/shared
+
 PERSISTENCE_MODE=memory npm run dev >"$log_file" 2>&1 &
 app_pid=$!
 printf '%s\n' "$app_pid" >"$pid_file"
